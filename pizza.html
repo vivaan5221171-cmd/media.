@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>DELIVERY TRACKER</title>
+</head>
+
+<body>
+
+    <h2>my delivery tracker</h2>
+    
+    <button onclick="saveOrder()">save order</button>
+    <button onclick="startDelivery()">start delivery</button>
+    
+    <p id="order"></p>
+    <p id="status"></p>
+
+    <script>
+
+        let food = {
+            item:"pizza",
+            price:"20000000000000000000000000000000000000000000000000000000000000 quadrillion"
+        }
+
+        function saveOrder() {
+            let data = JSON.stringify(food);
+            let newData = JSON.parse(data);
+
+            document.getElementById("order").innerHTML = 
+            newData.item + " - USD. " + newData.price
+        }
+
+        function delay(ms) {
+            return new Promise(resolve => setTimeout(resolve,ms));
+        }
+
+        async function startDelivery() {
+            
+            document.getElementById("status").innerHTML = "order received";
+            
+            setTimeout(function() {
+                document.getElementById("status").innerHTML = 
+                "preparing your pizza";
+            },1000);
+
+            await delay(3000);
+
+            document.getElementById("status").innerHTML = 
+            "out for delivery";
+
+            await delay(2000);
+
+            document.getElementById("status").innerHTML = 
+            "pizza delivered";
+        }
+
+    </script>
+    
+</body>
+
+</html>
